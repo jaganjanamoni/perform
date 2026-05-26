@@ -1,0 +1,59 @@
+{
+  "appId": "com.annapurana.clinic",
+  "productName": "Clinic Management System",
+  "asar": true,
+  "asarUnpack": [
+    "backend/**/*",
+    "**/node_modules/better-sqlite3/**/*"
+  ],
+  "directories": {
+    "output": "dist",
+    "buildResources": "assets"
+  },
+  "files": [
+    "electron/**/*",
+    "backend/**/*",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "backend",
+      "to": "backend"
+    },
+    {
+      "from": "frontend/dist",
+      "to": "frontend/dist"
+    }
+  ],
+  "win": {
+    "target": [
+      "nsis",
+      "portable"
+    ],
+    "icon": "build/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true
+  },
+  "mac": {
+    "target": [
+      "dmg",
+      "zip"
+    ],
+    "icon": "build/icon.icns",
+    "category": "public.app-category.medical"
+  },
+  "linux": {
+    "target": [
+      "AppImage",
+      "deb",
+      "rpm"
+    ],
+    "icon": "build/icon.png",
+    "category": "Medical"
+  },
+  "publish": null
+}
